@@ -857,6 +857,21 @@
 
 					<div class="blog-summary card blog-summary-row"></div>
 
+	          <div class="card">
+			  <div class="card-body">
+				<h3 class="card-title">AI-assistenter kan nu hantera dina tävlingar – ny MCP-server för WiRoc Monitor</h3>
+				<p class="card-text">
+					<span class="blog-date">2026-12-13</span>
+					<p>WiRoc Monitor (monitor.wiroc.se) har nu en MCP-server (Model Context Protocol) som heter <code>wiroc-monitor</code>. MCP är en öppen standard som gör det möjligt för AI-assistenter, till exempel Claude, att ansluta till externa verktyg och agera på dem genom vanligt skrivet språk istället för att klicka sig fram i ett webbgränssnitt.</p>
+					<p><strong>Redan live:</strong> Via en AI-assistent ansluten till WiRoc Monitors MCP-server kan du skapa en tävling, skapa kontroller och tilldela enheter till tävlingen och till enskilda kontroller – allt genom att bara beskriva vad du vill ha gjort. Du kan också be assistenten om en översikt: lista enheter, tävlingar och kontroller, samt se enheters status och historik. Till exempel: "Skapa en tävling som heter DM Medel, lägg till kontrollerna 1–20 och tilldela enhet WR-29 till kontroll 5."</p>
+					<p><strong>Så ansluter du:</strong> Logga in på monitor.wiroc.se och gå till menyvalet <strong>MCP Tokens</strong>. Skapa en token där – den visas bara en gång tillsammans med ett färdigt kommando. För Claude ser det ut så här:</p>
+					<pre><code>claude mcp add --transport http wiroc-monitor https://monitor.wiroc.se/mcp.php --header "Authorization: Bearer &lt;din-token&gt;"</code></pre>
+					<p>Token:en är kopplad till ditt konto, så assistenten agerar med samma åtkomst som du själv har på monitor.wiroc.se.</p>
+					<p><strong>På gång:</strong> I en kommande större version planeras MCP-servern även kunna konfigurera och fråga ut dina WiRoc-enheter som är uppkopplade mot internet – till exempel ändra inställningar – direkt via AI-assistenten.</p>
+				</p>
+			  </div>
+			</div>
+
 	          			<div class="card">
 							  <div class="card-body">
 								<h3 class="card-title">Ny manualsektion: SportIdent-konfiguration och USB-mobildongel</h3>
@@ -1437,6 +1452,21 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 					</div>
 
 					<div class="blog-summary card blog-summary-row"></div>
+
+	          <div class="card">
+			  <div class="card-body">
+				<h3 class="card-title">AI assistants can now manage your competitions – new MCP server for WiRoc Monitor</h3>
+				<p class="card-text">
+					<span class="blog-date">2026-12-13</span>
+					<p>WiRoc Monitor (monitor.wiroc.se) now has an MCP (Model Context Protocol) server, named <code>wiroc-monitor</code>. MCP is an open standard that lets AI assistants, such as Claude, connect to external tools and act on them through plain language instead of clicking through a web interface.</p>
+					<p><strong>Already live:</strong> through an AI assistant connected to WiRoc Monitor's MCP server you can create a competition, create controls, and assign devices to the competition and to individual controls – just by describing what you want. You can also ask it for an overview: list devices, competitions and controls, and check device status and history. For example: "Create a competition called DM Medel, add controls 1–20, and assign device WR-29 to control 5."</p>
+					<p><strong>How to connect:</strong> log in to monitor.wiroc.se and go to the <strong>MCP Tokens</strong> menu item. Create a token there – it's shown once, together with a ready-made command. For Claude it looks like this:</p>
+					<pre><code>claude mcp add --transport http wiroc-monitor https://monitor.wiroc.se/mcp.php --header "Authorization: Bearer &lt;your-token&gt;"</code></pre>
+					<p>The token is tied to your account, so the assistant acts with the same access you already have on monitor.wiroc.se.</p>
+					<p><strong>Coming up:</strong> in a future major release, the MCP server will also be able to configure and query your WiRoc devices that are connected to the internet – for example changing settings – directly through the AI assistant.</p>
+				</p>
+			  </div>
+			</div>
 
 	          <div class="card">
 					  <div class="card-body">
@@ -2393,31 +2423,53 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 							<h5 class="install-subheading">11.2.1 Skriv avbildningen till ett microSD-kort</h5>
 							<ol>
 								<li>Ladda ner avbildningen (<code>.img.xz</code>) för din hårdvaruversion från <a href="#pageDownloads" data-toggle="pill" role="tab">nedladdningssidan</a>.</li>
+								<li>Installera <a href="https://imager.armbian.com/" target="_blank" rel="noopener">Armbian Imager</a> och skapa en <em>First-boot-profil</em> i inställningarna:
+									<div class="mt-2 mb-2">
+										<img src="OtherPictures/ArmbianImager-FirstBootProfile-Higligthed.png" alt="Armbian Imager – First-boot-profil" class="img-fluid rounded manual-img"/>
+										<p class="text-center text-muted small">First-boot-profil i Armbian Imager.</p>
+									</div>
+									<ul>
+										<li>Ge profilen ett namn och gör den tillgänglig för alla kort.</li>
+										<li>Sätt <em>connection type</em> till <em>Both</em> (både WiFi och kabel) och välj vilket WiFi-nätverk enheten ska ansluta till.</li>
+										<li>Skapa en användare och ange ett lösenord.</li>
+										<li>Ange ett root-lösenord.</li>
+										<li>Välj språk och tidszon.</li>
+									</ul>
+								</li>
+							</ol>
+							<ol start="3">
 								<li>Sätt ett microSD-kort på minst 8 GB i datorn.</li>
-								<li>Starta <a href="https://imager.armbian.com/" target="_blank" rel="noopener">Armbian Imager</a>. Välj att skriva din egen avbildning – programmet kan pekas mot en lokal avbildningsfil. Välj den nedladdade <code>.img.xz</code>-filen, välj sedan microSD-kortet under <em>Select storage</em> och starta skrivningen. </li>
+								<li>Starta Armbian Imager. Välj att skriva din egen avbildning – programmet kan pekas mot en lokal avbildningsfil. Välj den nedladdade <code>.img.xz</code>-filen och välj sedan microSD-kortet under <em>STORAGE</em>.</li>
+								<li>När sidan <em>Confirm Selection</em> visas väljer du First-boot-profilen under <em>AUTOCONFIG PROFILE</em> och startar skrivningen.</li>
+							</ol>
+							<div class="mt-2 mb-2 ml-4">
+								<img src="OtherPictures/ArmbianImager-SelectFirstBootProfile-Highligthed.png" alt="Armbian Imager – välj First-boot-profil" class="img-fluid rounded manual-img"/>
+								<p class="text-center text-muted small">Välj First-boot-profil under <em>AUTOCONFIG PROFILE</em>.</p>
+							</div>
+							<ol start="6">
 								<li>Vänta tills skrivningen är klar och mata ut kortet.</li>
 							</ol>
 							<p><strong>Tips:</strong> filen är komprimerad (<code>.xz</code>) och behöver <em>inte</em> packas upp i förväg – Armbian Imager hanterar det automatiskt.</p>
 
 							<h5 class="install-subheading">11.2.2 Anslut till enheten – WiFi</h5>
-							<p>Vid första uppstarten letar enheten efter ett WiFi-nätverk med namnet <strong>WiRoc</strong> och lösenordet <strong>WiRocWiRoc</strong>, och ansluter automatiskt till det. Enklaste sättet är att skapa nätverket som en hotspot på en mobiltelefon. Använd exakt SSID <code>WiRoc</code> och lösenord <code>WiRocWiRoc</code>, och se till att hotspoten sänds på 2,4 GHz om du har en äldre hårdvaruversion (v7 och tidigare stödjer endast 2,4 GHz).</p>
+							<p>Om du skapade och valde en First-boot-profil i föregående steg ansluter enheten vid första uppstarten till det WiFi-nätverk som angavs i profilen. I annat fall letar enheten efter ett WiFi-nätverk med namnet <strong>WiRoc</strong> och lösenordet <strong>WiRocWiRoc</strong>, och ansluter automatiskt till det. Enklaste sättet är att skapa nätverket som en hotspot på en mobiltelefon. Använd exakt SSID <code>WiRoc</code> och lösenord <code>WiRocWiRoc</code>, och se till att hotspoten sänds på 2,4 GHz om du har en äldre hårdvaruversion (v7 och tidigare stödjer endast 2,4 GHz).</p>
 							<ol>
-								<li>Starta wifinätverket WiRoc, t.ex som en hotspot på en mobiltelefon.</li>
+								<li>Starta wifinätverket WiRoc, t.ex som en hotspot på en mobiltelefon. Detta steg behövs inte om en First-boot-profil användes – enheten ansluter då automatiskt till nätverket i profilen.</li>
 								<li>Sätt i microSD-kortet i enheten och anslut ström via USB eller tryck på strömknappen så att enheten startar.</li>
 								<li>När enheten är ansluten till samma nätverk som datorn kan du logga in via SSH:
-									<pre><code>ssh root@&lt;enhetens-ip-adress&gt;</code></pre></li>
-								<li>Logga in med lösenordet 1234. Efter inloggning följer du guiden som skapar ett nytt root lösenord och skapar ett användarnamn 'chip'.</li>
+									<pre><code>ssh &lt;användare&gt;@&lt;enhetens-ip-adress&gt;</code></pre></li>
+								<li>Om en First-boot-profil användes loggar du in med användaren och lösenordet som skapades i profilen. Utan First-boot-profil loggar du in som användaren root med lösenordet 1234 och följer guiden som skapar ett nytt root lösenord och skapar ett användarnamn 'chip'.</li>
 							</ol>
 						
 							<h5 class="install-subheading">11.2.3 Anslut till enheten – Seriell konsol</h5>
 							<ol>
-								<li>Ansluta direkt till UART-stiften på kretskortet med en USB-seriell-adapter. Starta ett seriellt terminalprogram och använd iställningarna 115200 baud, 8N1.</li>
+								<li>Anslut direkt till UART-stiften på kretskortet med en USB-seriell-adapter. Starta ett seriellt terminalprogram och använd inställningarna 115200 baud, 8N1.</li>
 								<li>Sätt i microSD-kortet i enheten och anslut ström via USB eller tryck på strömknappen så att enheten startar.</li>
 								<li>När enheten startar upp ska du se bootloggen i terminalprogrammet. När den är klar kan du logga in som root med lösenord 1234 och sedan följer du guiden som skapar ett nytt root lösenord och skapar ett användarnamn 'chip'.</li>
 							</ol>
 
 							<h4 class="install-heading">11.4 Installera på eMMC (intern lagring)</h4>
-							<p>Systemet bör köras från eMMC istället för direkt från SD-kortet. Det är både stabilare, snabbare och mer energieffektivt. Detta görs med kommandot:</p>
+							<p>Systemet bör köras från eMMC istället för direkt från SD-kortet. Det är både stabilare, snabbare och mer energieffektivt. Logga först in på enheten (via SSH eller seriell konsol enligt 11.2) och kör sedan följande kommando på enheten:</p>
 							<pre><code>sudo armbian-config --cmd STO001</code></pre>
 							<p>Välj "Install" för att installera hela Armian (inte bara bootloadern) på eMMC chippet. Bekräfta det förvalda eMMC chippet, och att hel installation (både boot + system) ska installeras. Välj ext4 som filsystem och godkänn att den skriver över eventuella befintliga system på eMMC. Efter systemet skrivits till eMMC så tar du ut SD-kortet och startar om enheten utan det.</p>
 						</section>
@@ -2432,6 +2484,7 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 								<tr><td>v1.2</td><td>2026-09-11</td><td>Henrik Larsson</td><td>Tillägg av avsnitt om USB-mobildonglar.</td></tr>
 								<tr><td>v1.3</td><td>2026-09-12</td><td>Henrik Larsson</td><td>Tillägg av avsnitt om konfigurering av SportIdent-enheter.</td></tr>
 								<tr><td>v1.4</td><td>2026-09-24</td><td>Henrik Larsson</td><td>Tillägg av avsnitt om installation av mjukvaran (skrivning av avbildning till SD-kort, första uppstart och eMMC).</td></tr>
+								<tr><td>v1.5</td><td>2026-11-03</td><td>Henrik Larsson</td><td>Uppdaterat avsnittet om större uppdateringar med First-boot-profil i Armbian Imager.</td></tr>
 							</table>
 						</section>
 					</div>
@@ -2967,20 +3020,42 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 							<h5 class="install-subheading">11.2.1 Write the image to a microSD card</h5>
 							<ol>
 								<li>Download the image (<code>.img.xz</code>) for your hardware version from the <a href="#pageDownloads" data-toggle="pill" role="tab">download page</a>.</li>
+								<li>Install <a href="https://imager.armbian.com/" target="_blank" rel="noopener">Armbian Imager</a> and create a <em>First-boot profile</em> in the settings:
+									<div class="mt-2 mb-2">
+										<img src="OtherPictures/ArmbianImager-FirstBootProfile-Higligthed.png" alt="Armbian Imager – First-boot profile" class="img-fluid rounded manual-img"/>
+										<p class="text-center text-muted small">First-boot profile in Armbian Imager.</p>
+									</div>
+									<ul>
+										<li>Give the profile a name and make it available to all boards.</li>
+										<li>Set <em>connection type</em> to <em>Both</em> (both WiFi and cable) and choose which WiFi network the device should connect to.</li>
+										<li>Create a user and set a password.</li>
+										<li>Set a root password.</li>
+										<li>Choose language and timezone.</li>
+									</ul>
+								</li>
+							</ol>
+							<ol start="3">
 								<li>Insert a microSD card of at least 8 GB into the computer.</li>
-								<li>Start <a href="https://imager.armbian.com/" target="_blank" rel="noopener">Armbian Imager</a>. Choose to flash your own image &ndash; the program can be pointed at a local image file. Select the downloaded <code>.img.xz</code> file, then select the microSD card under <em>Select storage</em> and start writing. </li>
+								<li>Start Armbian Imager. Choose to flash your own image &ndash; the program can be pointed at a local image file. Select the downloaded <code>.img.xz</code> file, then select the microSD card under <em>STORAGE</em>.</li>
+								<li>When the <em>Confirm Selection</em> page comes up, select the First-boot profile under <em>AUTOCONFIG PROFILE</em> and start writing.</li>
+							</ol>
+							<div class="mt-2 mb-2 ml-4">
+								<img src="OtherPictures/ArmbianImager-SelectFirstBootProfile-Highligthed.png" alt="Armbian Imager – select First-boot profile" class="img-fluid rounded manual-img"/>
+								<p class="text-center text-muted small">Select the First-boot profile under <em>AUTOCONFIG PROFILE</em>.</p>
+							</div>
+							<ol start="6">
 								<li>Wait until writing has finished and eject the card.</li>
 							</ol>
 							<p><strong>Tip:</strong> the file is compressed (<code>.xz</code>) and does <em>not</em> need to be unpacked first &ndash; Armbian Imager handles that automatically.</p>
 
 							<h5 class="install-subheading">11.2.2 Connect to the device &ndash; WiFi</h5>
-							<p>On the first boot the device looks for a WiFi network named <strong>WiRoc</strong> with the password <strong>WiRocWiRoc</strong> and connects to it automatically. The easiest way is to create the network as a hotspot on a mobile phone. Use exactly the SSID <code>WiRoc</code> and password <code>WiRocWiRoc</code>, and make sure the hotspot is broadcast on 2.4 GHz if you have an older hardware version (v7 and earlier support 2.4 GHz only).</p>
+							<p>If you created and selected a First-boot profile in the previous step, the device connects to the WiFi network configured in the profile on first boot. Otherwise the device looks for a WiFi network named <strong>WiRoc</strong> with the password <strong>WiRocWiRoc</strong> and connects to it automatically. The easiest way is to create the network as a hotspot on a mobile phone. Use exactly the SSID <code>WiRoc</code> and password <code>WiRocWiRoc</code>, and make sure the hotspot is broadcast on 2.4 GHz if you have an older hardware version (v7 and earlier support 2.4 GHz only).</p>
 							<ol>
-								<li>Start the WiRoc WiFi network, e.g. as a hotspot on a mobile phone.</li>
+								<li>Start the WiRoc WiFi network, e.g. as a hotspot on a mobile phone. This step is not needed if a First-boot profile was used &ndash; the device then connects automatically to the network in the profile.</li>
 								<li>Insert the microSD card into the device and connect power via USB or press the power button so that the device starts.</li>
 								<li>Once the device is connected to the same network as the computer you can log in via SSH:
-									<pre><code>ssh root@&lt;device-ip-address&gt;</code></pre></li>
-								<li>Log in with the password 1234. After login you follow the guide that creates a new root password and creates a username 'chip'.</li>
+									<pre><code>ssh &lt;user&gt;@&lt;device-ip-address&gt;</code></pre></li>
+								<li>If a First-boot profile was used, log in with the user and password created in the profile. Without a First-boot profile, log in as the user root with the password 1234 and follow the guide that creates a new root password and creates a username 'chip'.</li>
 							</ol>
 						
 							<h5 class="install-subheading">11.2.3 Connect to the device &ndash; Serial console</h5>
@@ -2991,7 +3066,7 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 							</ol>
 
 							<h4 class="install-heading">11.4 Install to eMMC (internal storage)</h4>
-							<p>The system should be run from eMMC instead of directly from the SD card. It is both more stable, faster and more energy-efficient. This is done with the command:</p>
+							<p>The system should be run from eMMC instead of directly from the SD card. It is both more stable, faster and more energy-efficient. First log in to the device (via SSH or the serial console as described in 11.2), then run the following command on the device:</p>
 							<pre><code>sudo armbian-config --cmd STO001</code></pre>
 							<p>Choose "Install" to install the entire Armbian (not just the bootloader) onto the eMMC chip. Confirm the pre-selected eMMC chip and that a complete installation (both boot + system) is to be installed. Choose ext4 as the file system and accept that it overwrites any existing system on the eMMC. After the system has been written to the eMMC, remove the SD card and restart the device without it.</p>
 						</section>
@@ -3006,6 +3081,7 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 								<tr><td>v1.2</td><td>2026-09-11</td><td>Henrik Larsson</td><td>Added section about supported USB mobile dongles.</td></tr>
 								<tr><td>v1.3</td><td>2026-09-12</td><td>Henrik Larsson</td><td>Added section about configuring SportIdent stations.</td></tr>
 								<tr><td>v1.4</td><td>2026-09-24</td><td>Henrik Larsson</td><td>Added section about installing the software (writing the image to an SD card, first boot and eMMC).</td></tr>
+								<tr><td>v1.5</td><td>2026-11-03</td><td>Henrik Larsson</td><td>Updated the major updates section with the First-boot profile in Armbian Imager.</td></tr>
 							</table>
 						</section>
 					</div>
@@ -3031,22 +3107,27 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 								<tr>
 									<td class="align-middle"><strong>v3Rev2</strong></td>
 									<td class="align-middle"><span class="lang-sv-inline">Tredje generationen (2020). Kompakt kort byggt på NanoPi Neo Air, med 6 LoRa-kanaler och två USB-portar.</span><span class="lang-en-inline">Third generation (2020). Compact board built on the NanoPi Neo Air, with 6 LoRa channels and two USB ports.</span></td>
-									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v3"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v3Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v3Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v3Rev2 (v1.51)</span><span class="lang-en-inline">Download v3Rev2 (v1.51)</span></a></td>
+									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v3"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v3Rev2-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v3Rev2-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v3Rev2 (v1.51)</span><span class="lang-en-inline">Download v3Rev2 (v1.51)</span></a></td>
 								</tr>
 								<tr>
 									<td class="align-middle"><strong>v4Rev1</strong></td>
 									<td class="align-middle"><span class="lang-sv-inline">Fjärde generationen (2021). NanoPi Neo Air-kort med inbyggd RS232-serieport för direkt anslutning av SI-master eller samlingsbox.</span><span class="lang-en-inline">Fourth generation (2021). NanoPi Neo Air board with a built-in RS232 serial port for connecting an SI master or collection box directly.</span></td>
-									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v4"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v4Rev1_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v4Rev1_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v4Rev1 (v1.51)</span><span class="lang-en-inline">Download v4Rev1 (v1.51)</span></a></td>
+									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v4"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v4Rev1-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v4Rev1-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v4Rev1 (v1.51)</span><span class="lang-en-inline">Download v4Rev1 (v1.51)</span></a></td>
 								</tr>
 								<tr>
 									<td class="align-middle"><strong>v7Rev2</strong></td>
 									<td class="align-middle"><span class="lang-sv-inline">Sjunde generationen. Första versionen med inbyggd SRR-mottagare, samt RTC-krets som håller tiden även när enheten är avstängd.</span><span class="lang-en-inline">Seventh generation. The first version with a built-in SRR receiver, plus an RTC chip that keeps the time when the device is switched off.</span></td>
-									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v7"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v7Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v7Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v7Rev2 (v1.51)</span><span class="lang-en-inline">Download v7Rev2 (v1.51)</span></a></td>
+									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v7"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v7Rev2-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v7Rev2-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v7Rev2 (v1.51)</span><span class="lang-en-inline">Download v7Rev2 (v1.51)</span></a></td>
 								</tr>
 								<tr>
 									<td class="align-middle"><strong>v8Rev2</strong></td>
 									<td class="align-middle"><span class="lang-sv-inline">Åttonde generationen (2026). Egen SBC med ny LoRa-radio, upp till 12 kanaler och dual-band WiFi.</span><span class="lang-en-inline">Eighth generation (2026). Custom SBC with a new LoRa radio, up to 12 channels and dual-band WiFi.</span></td>
-									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v8"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v8Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v8Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v8Rev2 (v1.51)</span><span class="lang-en-inline">Download v8Rev2 (v1.51)</span></a></td>
+									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v8"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev2-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev2-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v8Rev2 (v1.51)</span><span class="lang-en-inline">Download v8Rev2 (v1.51)</span></a></td>
+								</tr>
+								<tr>
+									<td class="align-middle"><strong>v8Rev3</strong></td>
+									<td class="align-middle"><span class="lang-sv-inline">Åttonde generationen (2026), revision 3. Egen SBC med ny LoRa-radio, upp till 12 kanaler och dual-band WiFi.</span><span class="lang-en-inline">Eighth generation (2026), revision 3. Custom SBC with a new LoRa radio, up to 12 channels and dual-band WiFi.</span></td>
+									<td class="align-middle"><button type="button" class="btn btn-sm btn-outline-secondary mr-1" data-toggle="modal" data-target="#dl-v8rev3"><span class="lang-sv-inline">Detaljer</span><span class="lang-en-inline">Details</span></button> <a class="btn btn-sm btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev3-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev3-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v8Rev3 (v1.51)</span><span class="lang-en-inline">Download v8Rev3 (v1.51)</span></a></td>
 								</tr>
 							</tbody>
 						</table>
@@ -3108,7 +3189,7 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary" data-dismiss="modal"><span class="lang-sv-inline">Stäng</span><span class="lang-en-inline">Close</span></button>
-						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v3Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v3Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v3Rev2 (v1.51)</span><span class="lang-en-inline">Download v3Rev2 (v1.51)</span></a>
+						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v3Rev2-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v3Rev2-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v3Rev2 (v1.51)</span><span class="lang-en-inline">Download v3Rev2 (v1.51)</span></a>
 					</div>
 				</div>
 			</div>
@@ -3144,7 +3225,7 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary" data-dismiss="modal"><span class="lang-sv-inline">Stäng</span><span class="lang-en-inline">Close</span></button>
-						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v4Rev1_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v4Rev1_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v4Rev1 (v1.51)</span><span class="lang-en-inline">Download v4Rev1 (v1.51)</span></a>
+						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v4Rev1-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v4Rev1-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v4Rev1 (v1.51)</span><span class="lang-en-inline">Download v4Rev1 (v1.51)</span></a>
 					</div>
 				</div>
 			</div>
@@ -3178,7 +3259,7 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary" data-dismiss="modal"><span class="lang-sv-inline">Stäng</span><span class="lang-en-inline">Close</span></button>
-						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v7Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v7Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v7Rev2 (v1.51)</span><span class="lang-en-inline">Download v7Rev2 (v1.51)</span></a>
+						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v7Rev2-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v7Rev2-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v7Rev2 (v1.51)</span><span class="lang-en-inline">Download v7Rev2 (v1.51)</span></a>
 					</div>
 				</div>
 			</div>
@@ -3214,7 +3295,43 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary" data-dismiss="modal"><span class="lang-sv-inline">Stäng</span><span class="lang-en-inline">Close</span></button>
-						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/WiRoc_v8Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" title="WiRoc_v8Rev2_1.51_25.11.0-trunk-trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v8Rev2 (v1.51)</span><span class="lang-en-inline">Download v8Rev2 (v1.51)</span></a>
+						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev2-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev2-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v8Rev2 (v1.51)</span><span class="lang-en-inline">Download v8Rev2 (v1.51)</span></a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="dl-v8rev3" tabindex="-1" role="dialog" aria-labelledby="dl-v8rev3-label" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="dl-v8rev3-label">WiRoc v8Rev3</h5>
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+					</div>
+					<div class="modal-body">
+						<div class="lang-sv">
+							<p>Den åttonde generationen, från 2026, revision 3. Istället för att bygga på en inköpt enkortsdator (NanoPi Neo Air) är nu processor, minne och eMMC integrerade på WiRocs kretskort tillsammans med en ny LoRa-radiomodul.</p>
+							<ul>
+								<li>Ny LoRa-radio med full kontroll över alla inställningar. Upp till 12 smalare kanaler, fortfarande kompatibel med de äldre 6 kanalerna – så gamla och nya enheter kan blandas i samma system.</li>
+								<li>Dual-band WiFi (2,4 GHz och 5 GHz) med förbättrad 2,4 GHz-räckvidd, och Bluetooth BLE 5.4.</li>
+								<li>Inbyggd SRR-mottagare för både röd och blå kanal.</li>
+								<li>Två USB-värdportar (SRR-donglar, USB-Ethernet-adapter eller SportIdent-enheter med USB-kabel) och en serieport för masterenhet med seriekontakt eller samlingsbox.</li>
+								<li>Högre stämplingskapacitet tack vare kortare meddelanden och snabbare kvittenser.</li>
+							</ul>
+						</div>
+						<div class="lang-en">
+							<p>The eighth generation, from 2026, revision 3. Instead of building on a purchased single-board computer (NanoPi Neo Air), the processor, memory and eMMC are now integrated on the WiRoc PCB together with a new LoRa radio module.</p>
+							<ul>
+								<li>New LoRa radio with full control over all settings. Up to 12 narrower channels, while remaining compatible with the older 6 channels – so old and new units can be mixed in the same system.</li>
+								<li>Dual-band WiFi (2.4 GHz and 5 GHz) with improved 2.4 GHz range, and Bluetooth BLE 5.4.</li>
+								<li>Built-in SRR receiver for both the red and the blue channel.</li>
+								<li>Two USB host ports (SRR dongles, USB Ethernet adapter or SportIdent stations with a USB cable) and a serial port for a master station with a serial connector or a collection box.</li>
+								<li>Higher punch throughput thanks to shorter messages and faster acknowledgements.</li>
+							</ul>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal"><span class="lang-sv-inline">Stäng</span><span class="lang-en-inline">Close</span></button>
+						<a class="btn btn-warning" href="https://monitor.wiroc.se/other_resources/Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev3-1.51_trixie_current_6.12.51.img.xz" title="Armbian-unofficial_25.11.0-trunk_WiRoc-v8Rev3-1.51_trixie_current_6.12.51.img.xz" download><span class="lang-sv-inline">Ladda ner v8Rev3 (v1.51)</span><span class="lang-en-inline">Download v8Rev3 (v1.51)</span></a>
 					</div>
 				</div>
 			</div>
