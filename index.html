@@ -859,6 +859,38 @@
 
 	          <div class="card">
 			  <div class="card-body">
+				<h3 class="card-title">Utveckling och tidiga tester av LoRa-mesh har börjat</h3>
+				<p class="card-text">
+					<span class="blog-date">2026-12-27</span>
+					<p>Vi har börjat utveckla och göra tidiga tester av ett nytt kommunikationsläge för WiRoc: <strong>mesh</strong>. Det är V8-hårdvarans nya LoRa-radio – med full kontroll över LoRa-inställningarna – som ger de tekniska förutsättningar som krävs för att bygga ett mesh-nätverk över LoRa, där enheter automatiskt kan vidarebefordra stämplingar via varandra fram till mottagaren.</p>
+					<p>Dagens läge, punkt-till-punkt (P2P), finns kvar som ett alternativ och försvinner inte. Mesh-läget är skräddarsytt för WiRocs behov och för att hålla protokolloverheaden så liten som möjligt.</p>
+					<h4>Så fungerar det tekniskt</h4>
+					<p>Mesh-läget är en trädbaserad lösning: alla enheter dirigerar sin trafik mot en enda rot-nod (mottagaren) istället för att prata direkt med varandra fritt. Varje enhet väljer automatiskt den granne med bäst länkkvalitet (baserat på signal-brusförhållande, SNR) som sin närmaste "förälder" i trädet, och adresser delas ut automatiskt av rot-noden när en enhet ansluter till nätverket. Protokollet är egenutvecklat med ett kompakt 3-byte-huvud per meddelande och är skräddarsytt för WiRocs stämplingstrafik, snarare än en generisk mesh-lösning, för att hålla overheaden nere.</p>
+					<p>Nätverket som byggs upp, inklusive vilka länkar som finns mellan enheterna, går att se på <a href="http://monitor.wiroc.se" target="_blank">monitor.wiroc.se</a>, på tävlingens sida.</p>
+					<h4>Fördelar med mesh</h4>
+					<ul>
+						<li>En kontroll som inte når mottagaren direkt kan ändå nå fram – stämplingen vidarebefordras automatiskt via andra WiRoc-enheter utan att man manuellt behöver sätta upp en separat relästation.</li>
+						<li>Självläkande: nätverket väljer automatiskt den bästa vägen baserat på signalkvalitet och hittar en ny väg om en länk försämras eller en enhet försvinner.</li>
+						<li>Robust mot enstaka dåliga länkar – hellre två bra radiohopp än en dålig direktlänk.</li>
+					</ul>
+					<h4>Nackdelar med mesh</h4>
+					<ul>
+						<li>Mindre förutsägbar genomströmning och latens än punkt-till-punkt, eftersom restiden beror på hur många radiohopp som krävs och hur enheterna är kopplade till varandra. Punkt-till-punkt har en känd, fast lufttid per meddelande och är därför mer förutsägbart.</li>
+						<li>Protokolloverhead: mesh-läget skickar viss extra kontrolltrafik i bakgrunden (signalkvalitetsrapporter, adresstilldelning, routingtabeller) utöver stämplingarna.</li>
+					</ul>
+					<h4>Begränsningar</h4>
+					<ul>
+						<li>Mesh-läget använder just nu bara de snabbare LoRa-datatakterna – inte de långsammare, mer långdistansoptimerade inställningarna – för att hålla protokollets egen kontrolltrafik till en liten del av lufttiden.</li>
+						<li>Max 14 enheter utöver mottagaren (roten) per mesh, det vill säga 15 enheter totalt.</li>
+						<li>Max 4 radiohopp från en enhet till mottagaren.</li>
+					</ul>
+					<p>Det här är tidiga tester, och detaljerna kan komma att ändras innan funktionen är redo för skarp användning. Mer information kommer när mesh-läget är moget nog för fältbruk.</p>
+				</p>
+			  </div>
+			</div>
+
+	          <div class="card">
+			  <div class="card-body">
 				<h3 class="card-title">AI-assistenter kan nu hantera dina tävlingar – ny MCP-server för WiRoc Monitor</h3>
 				<p class="card-text">
 					<span class="blog-date">2026-12-13</span>
@@ -1452,6 +1484,38 @@ Alla stämplingar ackades och vid de stickprov jag tog så var det ingen kö på
 					</div>
 
 					<div class="blog-summary card blog-summary-row"></div>
+
+	          <div class="card">
+			  <div class="card-body">
+				<h3 class="card-title">Development and early testing of LoRa mesh has started</h3>
+				<p class="card-text">
+					<span class="blog-date">2026-12-27</span>
+					<p>We've started development and early testing of a new communication mode for WiRoc: <strong>mesh</strong>. It's the V8 hardware's new LoRa radio – with full control over the LoRa settings – that provides the technical prerequisites needed to build a mesh, where devices automatically relay punches via each other all the way to the receiver.</p>
+					<p>Today's mode, point-to-point (P2P), remains available as an option and is not going away. The mesh mode is custom-built for WiRoc's needs and to keep protocol overhead as low as possible.</p>
+					<h4>How it works technically</h4>
+					<p>The mesh mode is a tree-based solution: every device routes its traffic toward a single root node (the receiver), instead of talking freely and directly to every other device. Each device automatically picks the neighbour with the best link quality (based on signal-to-noise ratio, SNR) as its nearest "parent" in the tree, and addresses are handed out automatically by the root node as devices join the network. The protocol is entirely custom-built with a compact 3-byte header per message and is tailored to WiRoc's punch traffic, rather than a generic mesh solution, to keep overhead down.</p>
+					<p>The network that gets built, including which links exist between the devices, can be viewed on <a href="http://monitor.wiroc.se" target="_blank">monitor.wiroc.se</a>, on the competition's page.</p>
+					<h4>Advantages of mesh</h4>
+					<ul>
+						<li>A control that doesn't reach the receiver directly can still get through – the punch is automatically relayed via other WiRoc devices, without having to manually set up a separate relay station.</li>
+						<li>Self-healing: the network automatically picks the best path based on signal quality and finds a new path if a link degrades or a device disappears.</li>
+						<li>Robust against a single weak link – two good radio hops beat one bad direct link.</li>
+					</ul>
+					<h4>Disadvantages of mesh</h4>
+					<ul>
+						<li>Less predictable throughput and latency than point-to-point, since the travel time depends on how many radio hops are needed and how the devices are connected to each other. Point-to-point has a known, fixed airtime per message and is therefore more predictable.</li>
+						<li>Protocol overhead: mesh mode sends some extra control traffic in the background (signal-quality reports, address assignment, routing tables) in addition to the punches.</li>
+					</ul>
+					<h4>Restrictions</h4>
+					<ul>
+						<li>Mesh mode currently only uses the faster LoRa datarates – not the slower, longer-range-optimised settings – to keep the protocol's own control traffic to a small share of the airtime.</li>
+						<li>Max 14 devices in addition to the receiver (the root), i.e. 15 devices in total.</li>
+						<li>Max 4 radio hops from a device to the receiver.</li>
+					</ul>
+					<p>This is early-stage testing, and details may still change before the feature is ready for real use. More information will follow once the mesh mode is mature enough for field use.</p>
+				</p>
+			  </div>
+			</div>
 
 	          <div class="card">
 			  <div class="card-body">
